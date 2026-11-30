@@ -232,6 +232,16 @@
       c.appendChild(el('p', { class: 'destaque', text: 'Ainda sem vaga. Não preencha a ficha de pré-matrícula agora.' }));
       c.appendChild(el('h3', { text: 'Posição em cada lista do resultado oficial' }));
       c.appendChild(tabelaPosicoes(p));
+      // Classificável numa lista PPI: a banca de heteroidentificação é para aprovados e classificáveis (item 5.7.1 do edital).
+      // A etnia não vai para a página, então o aviso vale para quem se autodeclarou preto(a) ou pardo(a).
+      var ppi = p.pos.filter(function (x) { return x.cod === 'LB_PPI' || x.cod === 'LI_PPI'; }).map(function (x) { return x.cod; });
+      if (ppi.length) {
+        c.appendChild(el('h3', { text: 'Heteroidentificação' }));
+        c.appendChild(el('p', null, (ppi.length > 1 ? 'Você está nas listas ' + ppi.join(' e ') : 'Você está na lista ' + ppi[0]) +
+          '. Se você se autodeclarou preto(a) ou pardo(a), compareça à confirmação da autodeclaração em ' + CFG.heteroQuando + ', no ' + CFG.campus + ', ',
+          el('strong', { text: 'mesmo ainda sem vaga' }), '.'));
+        c.appendChild(el('p', { class: 'obs', text: 'Sem essa confirmação, você não poderá ocupar vaga dessas listas se for chamado(a). Isso ainda não é a pré-matrícula: não preencha a ficha agora. Menores de 18 anos vão com o responsável legal. Pessoas indígenas não passam por essa etapa.' }));
+      }
       c.appendChild(el('h3', { text: 'Próximo passo' }));
       c.appendChild(el('p', null, 'Se sobrarem vagas, o campus divulga as orientações da chamada dos classificáveis em ' + CFG.classifOrientacoes +
         ', e a chamada começa em ' + CFG.classifChamada + '. Acompanhe na ', link(CFG.linkProcesso, 'página do processo seletivo'), ' e no Instagram do campus.'));
